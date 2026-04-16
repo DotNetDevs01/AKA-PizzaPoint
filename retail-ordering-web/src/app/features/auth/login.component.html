@@ -1,0 +1,26 @@
+<section class="auth-wrap">
+  <div class="auth-card">
+    <h1>Welcome Back</h1>
+    <p>Sign in to continue ordering pizza, drinks, and breads.</p>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <label>
+        Email
+        <input type="email" formControlName="email" placeholder="you@example.com" />
+      </label>
+
+      <label>
+        Password
+        <input type="password" formControlName="password" placeholder="Enter password" />
+      </label>
+
+      @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+      }
+
+      <button type="submit" [disabled]="isSubmitting()">{{ isSubmitting() ? 'Signing in...' : 'Login' }}</button>
+    </form>
+
+    <p class="switch">New here? <a routerLink="/register">Create a customer account</a></p>
+  </div>
+</section>

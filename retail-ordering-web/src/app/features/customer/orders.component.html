@@ -1,0 +1,26 @@
+<section class="panel">
+  <div class="panel-head">
+    <h3>Order History</h3>
+    <p>Track all your placed orders.</p>
+  </div>
+
+  @if (loading()) {
+  <p>Loading orders...</p>
+  } @else if (orders().length === 0) {
+  <p class="empty">No orders yet.</p>
+  } @else {
+  <div class="orders-list">
+    <article class="order-card" *ngFor="let order of orders()">
+      <header>
+        <h4>Order #{{ order.id }}</h4>
+        <span class="status">{{ order.status }}</span>
+      </header>
+      <p>{{ order.createdAtUtc | date: 'medium' }}</p>
+      <ul>
+        <li *ngFor="let item of order.items">{{ item.productName }} x{{ item.quantity }} - {{ item.lineTotal | currency: 'INR' }}</li>
+      </ul>
+      <strong>Total: {{ order.totalAmount | currency: 'INR' }}</strong>
+    </article>
+  </div>
+  }
+</section>

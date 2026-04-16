@@ -1,0 +1,14 @@
+<header class="topbar">
+  <div class="brand">
+    <span class="mark">RP</span>
+    <div>
+      <h2>Retail Ordering Portal</h2>
+      <p>{{ isAdmin() ? 'Admin Console' : 'Customer Space' }}</p>
+    </div>
+  </div>
+
+  <div class="right">
+    <span class="welcome">Hi, {{ userName() }}</span>
+    <button (click)="logout()">Logout</button>
+  </div>
+</header>

@@ -1,0 +1,40 @@
+<section class="panel">
+  <div class="panel-head">
+    <h3>My Cart</h3>
+    <p>Update quantity or checkout to place your order.</p>
+  </div>
+
+  @if (message()) {
+  <p class="message">{{ message() }}</p>
+  }
+
+  @if (cart(); as currentCart) {
+  @if (currentCart.items.length === 0) {
+  <p class="empty">Your cart is empty.</p>
+  } @else {
+  <div class="cart-list">
+    <div class="cart-row" *ngFor="let item of currentCart.items">
+      <div>
+        <h4>{{ item.productName }}</h4>
+        <small>{{ item.brand }}</small>
+      </div>
+
+      <input
+        type="number"
+        min="1"
+        [ngModel]="item.quantity"
+        (ngModelChange)="updateQuantity(item.id, $event)"
+      />
+
+      <strong>{{ item.lineTotal | currency: 'INR' }}</strong>
+      <button class="danger" (click)="removeItem(item.id)">Remove</button>
+    </div>
+  </div>
+
+  <div class="checkout-row">
+    <h4>Total: {{ currentCart.totalAmount | currency: 'INR' }}</h4>
+    <button (click)="checkout()">Checkout</button>
+  </div>
+  }
+  }
+</section>

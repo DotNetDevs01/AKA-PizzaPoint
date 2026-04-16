@@ -1,0 +1,43 @@
+<section class="panel">
+  <div class="panel-head">
+    <h3>Product Catalog</h3>
+    <p>Filter by category and brand, then add items to cart.</p>
+  </div>
+
+  <div class="filters">
+    <select [(ngModel)]="selectedCategoryId" (change)="loadProducts()">
+      <option [ngValue]="0">All Categories</option>
+      <option *ngFor="let category of categories()" [ngValue]="category.id">{{ category.name }}</option>
+    </select>
+
+    <select [(ngModel)]="selectedBrand" (change)="loadProducts()">
+      <option value="">All Brands</option>
+      <option *ngFor="let brand of brands()" [value]="brand">{{ brand }}</option>
+    </select>
+
+    <input [(ngModel)]="searchText" (keyup.enter)="loadProducts()" placeholder="Search products..." />
+    <button (click)="loadProducts()">Apply</button>
+  </div>
+
+  @if (message()) {
+  <p class="message">{{ message() }}</p>
+  }
+
+  <div class="grid">
+    <article class="card" *ngFor="let product of products()">
+      <h4>{{ product.name }}</h4>
+      <p>{{ product.description }}</p>
+      <div class="meta">
+        <span>{{ product.brand || 'Generic' }}</span>
+        <span>{{ product.categoryName || 'Uncategorized' }}</span>
+      </div>
+      <div class="price-row">
+        <strong>{{ product.price | currency: 'INR' }}</strong>
+        <small>Stock: {{ product.availableQuantity }}</small>
+      </div>
+      <button [disabled]="!product.isAvailable || product.availableQuantity === 0" (click)="addToCart(product.id)">
+        Add to Cart
+      </button>
+    </article>
+  </div>
+</section>

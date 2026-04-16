@@ -1,0 +1,13 @@
+<app-dashboard-header></app-dashboard-header>
+
+<section class="customer-layout">
+  <aside class="side-nav">
+    <a routerLink="catalog" routerLinkActive="active">Browse Menu</a>
+    <a routerLink="cart" routerLinkActive="active">My Cart</a>
+    <a routerLink="orders" routerLinkActive="active">Order History</a>
+  </aside>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</section>

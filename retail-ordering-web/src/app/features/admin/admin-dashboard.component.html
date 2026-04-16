@@ -1,0 +1,74 @@
+<app-dashboard-header></app-dashboard-header>
+
+<section class="admin-shell">
+  <div class="hero">
+    <h2>Admin Control Center</h2>
+    <p>Manage categories, products, inventory, and all customer orders.</p>
+    <span class="badge">Pending Orders: {{ pendingCount() }}</span>
+  </div>
+
+  @if (message()) {
+  <p class="message">{{ message() }}</p>
+  }
+
+  <div class="grid">
+    <article class="panel">
+      <h3>Create Category</h3>
+      <div class="row">
+        <input [(ngModel)]="newCategoryName" placeholder="e.g. Desserts" />
+        <button (click)="addCategory()">Add</button>
+      </div>
+
+      <ul>
+        <li *ngFor="let category of categories()">{{ category.name }}</li>
+      </ul>
+    </article>
+
+    <article class="panel">
+      <h3>Add Product</h3>
+      <div class="form-grid">
+        <input [(ngModel)]="newProduct.name" placeholder="Name" />
+        <input [(ngModel)]="newProduct.brand" placeholder="Brand" />
+        <input [(ngModel)]="newProduct.description" placeholder="Description" />
+        <input [(ngModel)]="newProduct.price" type="number" placeholder="Price" />
+        <input [(ngModel)]="newProduct.initialQuantity" type="number" placeholder="Initial stock" />
+        <select [(ngModel)]="newProduct.categoryId">
+          <option [ngValue]="0">Select category</option>
+          <option *ngFor="let category of categories()" [ngValue]="category.id">{{ category.name }}</option>
+        </select>
+      </div>
+      <button (click)="addProduct()">Create Product</button>
+    </article>
+  </div>
+
+  <article class="panel">
+    <h3>Inventory Management</h3>
+    <div class="inventory-row" *ngFor="let product of products()">
+      <div>
+        <strong>{{ product.name }}</strong>
+        <p>{{ product.brand }} | {{ product.categoryName }}</p>
+      </div>
+      <input #quantityInput type="number" [value]="product.availableQuantity" />
+      <button (click)="updateInventory(product.id, +quantityInput.value)">Update</button>
+    </div>
+  </article>
+
+  <article class="panel">
+    <h3>Order Management</h3>
+    <div class="order-row" *ngFor="let order of orders()">
+      <div>
+        <strong>Order #{{ order.id }}</strong>
+        <p>{{ order.customerName }} | {{ order.createdAtUtc | date: 'short' }}</p>
+        <small>Total: {{ order.totalAmount | currency: 'INR' }}</small>
+      </div>
+      <select #statusSelect [value]="order.status">
+        <option value="Pending">Pending</option>
+        <option value="Confirmed">Confirmed</option>
+        <option value="Preparing">Preparing</option>
+        <option value="Delivered">Delivered</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
+      <button (click)="updateStatus(order.id, statusSelect.value)">Save</button>
+    </div>
+  </article>
+</section>

@@ -1,0 +1,38 @@
+.panel {
+  background: rgba(255, 255, 255, 0.82);
+  border-radius: 20px;
+  padding: 1.2rem;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.08);
+}
+
+.orders-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.order-card {
+  border: 1px solid #d7e2ea;
+  border-radius: 14px;
+  padding: 1rem;
+
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .status {
+    background: #eff7ff;
+    border: 1px solid #bcd8f4;
+    color: #0d4477;
+    border-radius: 999px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  ul {
+    margin: 0.6rem 0;
+    padding-left: 1rem;
+  }
+}
